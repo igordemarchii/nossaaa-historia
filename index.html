@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Nosso Amor 💖</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffe6f0;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #ff99c8;
+            padding: 20px;
+            color: white;
+            font-size: 2em;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contador {
+            margin: 20px 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            position: relative;
+            z-index: 10;
+        }
+
+        .galeria {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .foto-container {
+            position: relative;
+            width: 80%;
+            max-width: 600px;
+            transition: transform 0.5s ease;
+        }
+
+        .foto-container img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .foto-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .legenda {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 153, 200, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        footer {
+            margin: 40px 0;
+            font-size: 1.2em;
+            color: #ff3399;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Corações caindo */
+        .coracao {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            transform: rotate(45deg);
+            top: -50px;
+            z-index: 1;
+            animation: cair linear infinite;
+        }
+
+        .coracao::before,
+        .coracao::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            border-radius: 50%;
+        }
+
+        .coracao::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .coracao::after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes cair {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>💖 Nossa História 💖</header>
+
+<div class="contador" id="contador">
+    Estamos juntos há: 0 dias, 0 horas, 0 minutos e 0 segundos
+</div>
+
+<div class="galeria">
+    <div class="foto-container">
+        <img src="foto1.jpg" alt="Foto 1">
+        <div class="legenda">Você ilumina meus dias com seu sorriso 😍</div>
+    </div>
+    <div class="foto-container">
+        <img src="foto2.jpg" alt="Foto 2">
+        <div class="legenda">Cada momento contigo é especial ✨</div>
+    </div>
+    <div class="foto-container">
+        <img src="foto3.jpg" alt="Foto 3">
+        <div class="legenda">Seu jeito me faz querer ser melhor todo dia 💕</div>
+    </div>
+    <!-- Adicione mais fotos e legendas aqui -->
+</div>
+
+<footer>Feito com amor 💖</footer>
+
+<!-- Música de fundo -->
+<audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Contador
+    const inicio = new Date('2025-08-09T07:19:00');
+
+    function atualizarContador() {
+        const agora = new Date();
+        let diff = agora - inicio;
+
+        const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= dias * (1000 * 60 * 60 * 24);
+
+        const horas = Math.floor(diff / (1000 * 60 * 60));
+        diff -= horas * (1000 * 60 * 60);
+
+        const minutos = Math.floor(diff / (1000 * 60));
+        diff -= minutos * (1000 * 60);
+
+        const segundos = Math.floor(diff / 1000);
+
+        document.getElementById('contador').innerText =
+            Estamos juntos há: ${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos;
+    }
+
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+
+    // Corações caindo
+    function criarCoracao() {
+        const coracao = document.createElement('div');
+        coracao.classList.add('coracao');
+        coracao.style.left = Math.random() * window.innerWidth + 'px';
+        coracao.style.animationDuration = (2 + Math.random() * 3) + 's';
+        document.body.appendChild(coracao);
+
+        setTimeout(() => {
+            coracao.remove();
+        }, 5000);
+    }
+
+    setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
